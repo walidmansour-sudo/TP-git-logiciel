@@ -9,17 +9,18 @@ import json
 import sqlite3
 import unittest
 from collections import Counter
+from unittest import mock
 from pathlib import Path
 
 import pandas as pd
 
 import executor
 from db import extract_schema, get_connection
-from examples import EXAMPLES
+from examples import EXAMPLE_BANK, EXAMPLES, select_examples
 from executor import run_query, same_result
 from generator import build_messages
 from guard import UnsafeSQLError, clean_sql, safe_sql
-from pipeline import MAX_RETRIES, solve
+from pipeline import MAX_RETRIES, RETRY_TEMPERATURE, is_off_topic, solve
 
 HERE = Path(__file__).parent
 QUESTIONS = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
@@ -239,6 +240,86 @@ class TestPipeline(unittest.TestCase):
         self.assertIsNone(out["sql"])
         self.assertIsNone(out["df"])
         self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM Album").fetchone()[0], 347)
+
+
+# ------------------------------------------------------------------ améliorations : hors sujet, reprises, exemples dynamiques
+class TestOffTopicAndRetries(unittest.TestCase):
+    def setUp(self):
+        self.conn = get_connection()
+        self.schema = extract_schema(self.conn)
+
+    def _llm(self, answers):
+        seen = []
+
+        def llm(messages):
+            seen.append(messages)
+            return answers[min(len(seen) - 1, len(answers) - 1)]
+        llm.seen = seen
+        return llm
+
+    def test_no_sql_answer_is_off_topic_and_nothing_is_executed(self):
+        llm = self._llm(["NO_SQL"])
+        out = solve("est-ce que tu es une personne ?", self.schema, self.conn, llm)
+        self.assertTrue(out["off_topic"])
+        self.assertIsNone(out["sql"])
+        self.assertIsNone(out["df"])
+        self.assertEqual(out["attempts"], 1)
+        self.assertEqual(len(llm.seen), 1)               # pas de correction inutile
+
+    def test_plain_text_answer_is_off_topic(self):
+        self.assertTrue(is_off_topic("Je suis un assistant qui traduit des questions en SQL."))
+        out = solve("Bonjour", self.schema, self.conn, self._llm(["Bonjour ! Comment puis-je vous aider ?"]))
+        self.assertTrue(out["off_topic"])
+
+    def test_sql_and_empty_answers_are_not_off_topic(self):
+        self.assertFalse(is_off_topic("```sql\nSELECT 1;\n```"))
+        self.assertFalse(is_off_topic("DELETE FROM Artist;"))      # refusée par le garde, pas hors sujet
+        self.assertFalse(is_off_topic(""))                         # échec du modèle -> boucle de correction
+        out = solve("?", self.schema, self.conn, self._llm([""]))
+        self.assertFalse(out["off_topic"])
+        self.assertEqual(out["attempts"], 3)
+
+    def test_normal_result_is_not_off_topic(self):
+        out = solve("Combien d'artistes ?", self.schema, self.conn, self._llm(["SELECT COUNT(*) FROM Artist;"]))
+        self.assertFalse(out["off_topic"])
+
+    def test_system_prompt_explains_no_sql_and_data_hints(self):
+        msgs = build_messages(self.schema, "Question ?")
+        self.assertIn("NO_SQL", msgs[0]["content"])
+        self.assertIn("IS NULL", msgs[0]["content"])
+
+    def test_correction_prompt_forbids_repeating_the_same_query(self):
+        msgs = build_messages(self.schema, "Question ?", None, "SELECT x FROM y;", "no such table: y")
+        self.assertTrue(msgs[-1]["content"].startswith("Cette requête a produit l'erreur"))
+        self.assertIn("ne renvoie PAS la même requête", msgs[-1]["content"])
+
+    def test_retries_use_higher_temperature_and_other_seed(self):
+        with mock.patch("pipeline.call_llm", return_value="SELECT x FROM nowhere;") as m:
+            solve("?", self.schema, self.conn)                     # vrai chemin (sans faux modèle), LLM simulé
+        temps = [c.kwargs["temperature"] for c in m.call_args_list]
+        seeds = [c.kwargs["seed"] for c in m.call_args_list]
+        self.assertEqual(temps, [0, RETRY_TEMPERATURE, RETRY_TEMPERATURE])
+        self.assertEqual(len(set(seeds)), 3)
+
+    def test_example_bank_is_valid_and_disjoint_from_test_set(self):
+        test_questions = {q["question"] for q in QUESTIONS}
+        test_sql = {q["sql_ref"] for q in QUESTIONS}
+        conn = get_connection()
+        for ex in EXAMPLE_BANK:
+            self.assertNotIn(ex["question"], test_questions)
+            self.assertNotIn(ex["sql"], test_sql)
+            safe_sql(ex["sql"])
+            df, err = run_query(conn, ex["sql"])
+            self.assertIsNone(err)
+            self.assertGreater(len(df), 0)
+
+    def test_select_examples_picks_similar_ones_and_adds_no_sql_example(self):
+        ex = select_examples("Combien de clients n'ont pas de société renseignée ?")
+        self.assertIn("Fax IS NULL", " ".join(e["sql"] for e in ex))
+        self.assertIn("NO_SQL", [e["sql"] for e in ex])
+        # question sans rapport : exemples fixes, et l'exemple NO_SQL est le DERNIER (le plus proche de la question)
+        ex = select_examples("est ce que tu es un personne?")
+        self.assertEqual(ex[-1]["sql"], "NO_SQL")
 
 
 # ------------------------------------------------------------------ étape 6 : évaluation

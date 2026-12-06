@@ -10,7 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from db import extract_schema, get_connection
-from examples import EXAMPLES
+from examples import select_examples
 from executor import run_query, same_result
 from generator import MODEL, active_model_name, provider
 from pipeline import solve
@@ -64,7 +64,7 @@ with st.sidebar:
         st.info(f"Modèle : {active_model_name()} (service en ligne)")
     else:
         model = st.text_input("Modèle ollama", MODEL)
-    use_examples = st.checkbox("Ajouter les 3 exemples au prompt", value=True)
+    use_examples = st.checkbox("Ajouter des exemples au prompt (les plus proches de la question)", value=True)
     retries = st.slider("Corrections automatiques (max)", 0, 2, 2)
 
     st.divider()
@@ -95,7 +95,11 @@ with st.sidebar:
 
 # ---------------------------------------------------------------- affichage d'une réponse
 def render_answer(d: dict):
-    if d["sql"] is None:
+    if d.get("off_topic"):
+        st.info("Cette question n'a pas de rapport avec la base Chinook (artistes, albums, pistes, clients, "
+                "factures, employés...), donc je ne génère pas de requête SQL. Reformule-la ou essaie une "
+                "des questions suggérées.")
+    elif d["sql"] is None:
         st.warning("Je n'ai pas pu produire une requête de lecture (SELECT) valide pour cette demande. "
                    f"Détail : {d['error']}")
     elif d["error"]:
@@ -174,7 +178,7 @@ if prompt:
         start = time.time()
         try:
             with st.spinner("Je génère la requête…"):
-                res = solve(prompt, get_schema(), conn, None, EXAMPLES if use_examples else None, retries, model)
+                res = solve(prompt, get_schema(), conn, None, select_examples(prompt) if use_examples else None, retries, model)
         except Exception as e:
             if CLOUD:
                 st.error(f"Le service de génération n'a pas répondu : {e}\n\nRéessaie dans une minute (quota gratuit partagé).")

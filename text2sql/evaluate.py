@@ -8,6 +8,7 @@ Utilisation :
     python evaluate.py --mock --config all     # test sans modèle (faux LLM avec erreurs volontaires)
     python evaluate.py --config all            # vraie évaluation avec ollama
     python evaluate.py --config few_shot --model qwen2.5-coder:7b
+    python evaluate.py --config all --dynamic  # exemples choisis par similarité (écrit results_*_dynamic.json)
 """
 import argparse
 import json
@@ -15,7 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from db import extract_schema, get_connection
-from examples import EXAMPLES
+from examples import EXAMPLES, select_examples
 from executor import run_query, same_result
 from pipeline import solve
 
@@ -96,6 +97,8 @@ def main():
     ap.add_argument("--config", choices=list(CONFIGS) + ["all"], default="all")
     ap.add_argument("--mock", action="store_true", help="tester sans ollama")
     ap.add_argument("--model", default=None, help="nom du modèle ollama (défaut : generator.MODEL)")
+    ap.add_argument("--dynamic", action="store_true",
+                    help="few-shot dynamique : les exemples les plus proches de chaque question (examples.select_examples)")
     args = ap.parse_args()
 
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
@@ -110,7 +113,8 @@ def main():
     for name in (CONFIGS if args.config == "all" else [args.config]):
         use_examples, retries = CONFIGS[name]
         print(f"\n=== Configuration : {name} ===")
-        solve_fn = lambda qu: solve(qu, schema, conn, llm_fn, EXAMPLES if use_examples else None, retries)
+        pick = (lambda qu: select_examples(qu)) if args.dynamic else (lambda qu: EXAMPLES)
+        solve_fn = lambda qu: solve(qu, schema, conn, llm_fn, pick(qu) if use_examples else None, retries)
         results = []
         for item in questions:
             r = evaluate_question(conn, item, solve_fn)
@@ -119,7 +123,7 @@ def main():
             results.append(r)
         print("\nExactitude d'exécution :")
         summarize(results)
-        out = HERE / f"results_{name}{'_mock' if args.mock else ''}.json"
+        out = HERE / f"results_{name}{'_dynamic' if args.dynamic else ''}{'_mock' if args.mock else ''}.json"
         out.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"→ {out.name}")
 
