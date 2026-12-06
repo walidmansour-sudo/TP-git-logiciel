@@ -114,28 +114,28 @@ ou poser l'une des 40 questions de test (le résultat est alors comparé à la r
 
 ## Correspondance avec le sujet
 
-| # | Exigence du sujet | Où |
-|---|---|---|
-| 1 | Base en lecture seule + schéma extrait automatiquement (tables, colonnes, clés) | `db.py` |
-| 2 | 40 questions : 15 une table, 15 jointures, 10 regroupements/agrégats, avec requête de référence | `questions.json`, `build_questions.py` |
-| 3 | Générer une requête depuis schéma + question ; refuser tout sauf SELECT | `generator.py`, `guard.py` |
-| 4 | Exécuter et comparer au résultat de référence (exactitude d'exécution) | `executor.py`, `evaluate.py` |
-| 5 | 3 exemples dans le prompt, puis boucle de correction (2 essais max) | `examples.py`, `pipeline.py` |
-| 6 | Résultats par niveau, analyse des erreurs, interface | `report.py`, `rapport_final.md`, `app.py` |
+| # | Exigence du sujet                                                                                   | Où                                             |
+| - | --------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 1 | Base en lecture seule + schéma extrait automatiquement (tables, colonnes, clés)                   | `db.py`                                       |
+| 2 | 40 questions : 15 une table, 15 jointures, 10 regroupements/agrégats, avec requête de référence | `questions.json`, `build_questions.py`      |
+| 3 | Générer une requête depuis schéma + question ; refuser tout sauf SELECT                         | `generator.py`, `guard.py`                  |
+| 4 | Exécuter et comparer au résultat de référence (exactitude d'exécution)                         | `executor.py`, `evaluate.py`                |
+| 5 | 3 exemples dans le prompt, puis boucle de correction (2 essais max)                                 | `examples.py`, `pipeline.py`                |
+| 6 | Résultats par niveau, analyse des erreurs, interface                                               | `report.py`, `rapport_final.md`, `app.py` |
 
 « 2 essais au maximum » est interprété comme **2 corrections** après la première génération (3 tentatives au plus).
 
 ## Technologies et justification
 
-| Outil | Rôle dans le projet | Pourquoi lui |
-|---|---|---|
-| `sqlite3` | ouvrir Chinook en lecture seule, lire le schéma, exécuter les requêtes | fourni avec Python ; le mode `ro` rend toute écriture impossible |
-| `ollama` + `qwen2.5-coder:7b` | génère le SQL depuis le schéma et la question | 7 milliards de paramètres conseillés par le sujet ; modèle spécialisé code ; local, gratuit, sans donnée envoyée |
-| `sqlparse` | nettoie la sortie du LLM, vérifie « une seule instruction SELECT » | vraie analyse syntaxique, plus fiable qu'une regex |
-| `pandas` | tableaux de résultats, comparaison généré / référence | `read_sql_query` et normalisation simple des lignes |
-| `streamlit` | interface : question, SQL généré, tableau, graphique | interface web moderne en Python pur |
-| `matplotlib` | graphique automatique du résultat, graphique du rapport | option du sujet ; s'intègre à Streamlit |
-| `urllib` + Groq (optionnel) | variante en ligne si `GROQ_API_KEY` est définie | permet de déployer sans GPU, sans dépendance de plus |
+| Outil                             | Rôle dans le projet                                                      | Pourquoi lui                                                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `sqlite3`                       | ouvrir Chinook en lecture seule, lire le schéma, exécuter les requêtes | fourni avec Python ; le mode `ro` rend toute écriture impossible                                                     |
+| `ollama` + `qwen2.5-coder:7b` | génère le SQL depuis le schéma et la question                          | 7 milliards de paramètres conseillés par le sujet ; modèle spécialisé code ; local, gratuit, sans donnée envoyée |
+| `sqlparse`                      | nettoie la sortie du LLM, vérifie « une seule instruction SELECT »     | vraie analyse syntaxique, plus fiable qu'une regex                                                                      |
+| `pandas`                        | tableaux de résultats, comparaison généré / référence               | `read_sql_query` et normalisation simple des lignes                                                                   |
+| `streamlit`                     | interface : question, SQL généré, tableau, graphique                   | interface web moderne en Python pur                                                                                     |
+| `matplotlib`                    | graphique automatique du résultat, graphique du rapport                  | option du sujet ; s'intègre à Streamlit                                                                               |
+| `urllib` + Groq (optionnel)     | variante en ligne si `GROQ_API_KEY` est définie                        | permet de déployer sans GPU, sans dépendance de plus                                                                  |
 
 Technique d'IA : **LLM guidé par prompt** (schéma dans le prompt, *few-shot* avec 3 exemples, auto-correction à partir des erreurs SQLite).
 Le modèle n'est pas fine-tuné.
@@ -145,14 +145,15 @@ Le modèle n'est pas fine-tuné.
 Le jeu de test (`questions.json`) contient **40 questions** : 15 `simple`, 15 `jointure`, 10 `agrégat`.
 Quatre configurations sont comparées : sans exemples, sans exemples + correction, 3 exemples, 3 exemples + correction.
 
-| Configuration | Simple (15) | Jointure (15) | Agrégat (10) | Total (40) |
-|---|---|---|---|---|
-| Sans exemples | 14/15 (93 %) | 13/15 (87 %) | 7/10 (70 %) | **34/40 (85 %)** |
-| Sans exemples + correction | 14/15 (93 %) | 13/15 (87 %) | 7/10 (70 %) | **34/40 (85 %)** |
-| 3 exemples | 14/15 (93 %) | 13/15 (87 %) | 8/10 (80 %) | **35/40 (88 %)** |
-| 3 exemples + correction | 14/15 (93 %) | 13/15 (87 %) | 8/10 (80 %) | **35/40 (88 %)** |
+| Configuration              | Simple (15)  | Jointure (15) | Agrégat (10) | Total (40)             |
+| -------------------------- | ------------ | ------------- | ------------- | ---------------------- |
+| Sans exemples              | 14/15 (93 %) | 13/15 (87 %)  | 7/10 (70 %)   | **34/40 (85 %)** |
+| Sans exemples + correction | 14/15 (93 %) | 13/15 (87 %)  | 7/10 (70 %)   | **34/40 (85 %)** |
+| 3 exemples                 | 14/15 (93 %) | 13/15 (87 %)  | 8/10 (80 %)   | **35/40 (88 %)** |
+| 3 exemples + correction    | 14/15 (93 %) | 13/15 (87 %)  | 8/10 (80 %)   | **35/40 (88 %)** |
 
 Observations :
+
 - Les 3 exemples gagnent 1 question (34 → 35) ; sur 40 questions, c'est une tendance et non une preuve.
 - La boucle de correction n'a sauvé aucune question : seules 2 requêtes ont produit une erreur SQL et le modèle a renvoyé la même requête.
 - Erreurs restantes : confusion d'alias de tables (`T1`, `T2`), `NULL` confondu avec texte vide, question mal interprétée.
@@ -163,19 +164,20 @@ Analyse complète dans [rapport_final.md](rapport_final.md). Les résultats vien
 
 `python tests.py` lance 30 tests automatiques, sans ollama (faux modèles) :
 
-| Domaine | Tests | Ce qui est vérifié |
-|---|---|---|
-| Base de données | 4 | lecture seule, 11 tables, clés primaires et étrangères |
-| Garde SELECT | 4 | requêtes valides acceptées, DELETE/DROP/UPDATE/INSERT/PRAGMA/multiples refusés |
-| Exécution | 5 | résultat, message d'erreur, délai maximal, comparaison insensible aux alias et à l'ordre |
-| Questions | 4 | 40 questions (15/15/10), références exécutables et non vides |
-| Prompt et exemples | 4 | schéma dans le prompt, 3 exemples hors jeu de test, erreur renvoyée au modèle |
-| Pipeline | 6 | succès, correction, 2 corrections maximum, requête interdite jamais exécutée |
-| Évaluation | 3 | modèle parfait = 40/40, résultat faux détecté, 4 fichiers de résultats |
+| Domaine            | Tests | Ce qui est vérifié                                                                        |
+| ------------------ | ----- | ------------------------------------------------------------------------------------------- |
+| Base de données   | 4     | lecture seule, 11 tables, clés primaires et étrangères                                   |
+| Garde SELECT       | 4     | requêtes valides acceptées, DELETE/DROP/UPDATE/INSERT/PRAGMA/multiples refusés           |
+| Exécution         | 5     | résultat, message d'erreur, délai maximal, comparaison insensible aux alias et à l'ordre |
+| Questions          | 4     | 40 questions (15/15/10), références exécutables et non vides                             |
+| Prompt et exemples | 4     | schéma dans le prompt, 3 exemples hors jeu de test, erreur renvoyée au modèle            |
+| Pipeline           | 6     | succès, correction, 2 corrections maximum, requête interdite jamais exécutée            |
+| Évaluation        | 3     | modèle parfait = 40/40, résultat faux détecté, 4 fichiers de résultats                 |
 
 ## Sécurité
 
 Trois protections successives :
+
 1. **`guard.py`** : une seule instruction, de type SELECT (les CTE `WITH … SELECT` sont acceptés), mots-clés d'écriture refusés même dans une sous-requête.
 2. **Base ouverte en `mode=ro`** : même si le garde était contourné, toute écriture échoue.
 3. **Délai maximal de 10 s** par requête (évite un produit cartésien accidentel).
@@ -192,6 +194,7 @@ Aucun secret dans le dépôt : la clé Groq vient d'une variable d'environnement
    GROQ_API_KEY = "gsk_..."
    GROQ_MODEL = "llama-3.3-70b-versatile"
    ```
+
    (vérifier le nom du modèle sur [console.groq.com/docs/models](https://console.groq.com/docs/models) : les modèles gratuits changent).
 5. Déployer. En ligne, l'application utilise Groq (limite de 15 questions par session) ; en local, elle utilise ollama. Le choix est automatique.
 
