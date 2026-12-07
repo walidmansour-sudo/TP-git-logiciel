@@ -4,14 +4,14 @@
     "niveau": "simple",
     "question": "Combien y a-t-il d'artistes dans la base ?",
     "sql_ref": "SELECT COUNT(*) FROM Artist;",
-    "sql_gen": "SELECT COUNT(*) FROM ARTIST;",
+    "sql_gen": "SELECT COUNT(*) FROM Artist;",
     "statut": "correct",
     "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT COUNT(*) FROM ARTIST;",
+        "sql": "SELECT COUNT(*) FROM Artist;",
         "error": null
       }
     ]
@@ -72,14 +72,14 @@
     "niveau": "simple",
     "question": "Combien de pistes coûtent 1,99 ?",
     "sql_ref": "SELECT COUNT(*) FROM Track WHERE UnitPrice = 1.99;",
-    "sql_gen": "SELECT COUNT(*) FROM TRACK WHERE UnitPrice = 1.99;",
+    "sql_gen": "SELECT COUNT(*) FROM Track WHERE UnitPrice = 1.99;",
     "statut": "correct",
     "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT COUNT(*) FROM TRACK WHERE UnitPrice = 1.99;",
+        "sql": "SELECT COUNT(*) FROM Track WHERE UnitPrice = 1.99;",
         "error": null
       }
     ]
@@ -106,14 +106,14 @@
     "niveau": "simple",
     "question": "Donne le numéro et le total des factures dont le total dépasse 20.",
     "sql_ref": "SELECT InvoiceId, Total FROM Invoice WHERE Total > 20 ORDER BY InvoiceId;",
-    "sql_gen": "SELECT InvoiceId, Total FROM INVOICE WHERE Total > 20;",
+    "sql_gen": "SELECT InvoiceId, Total FROM Invoice WHERE Total > 20;",
     "statut": "correct",
     "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT InvoiceId, Total FROM INVOICE WHERE Total > 20;",
+        "sql": "SELECT InvoiceId, Total FROM Invoice WHERE Total > 20;",
         "error": null
       }
     ]
@@ -140,14 +140,14 @@
     "niveau": "simple",
     "question": "Combien de clients n'ont pas de société renseignée ?",
     "sql_ref": "SELECT COUNT(*) FROM Customer WHERE Company IS NULL;",
-    "sql_gen": "SELECT COUNT(*) FROM CUSTOMER WHERE Company = '';",
-    "statut": "resultat_faux",
-    "detail": "attendu 1x1, obtenu 1x1",
+    "sql_gen": "SELECT COUNT(*) FROM CUSTOMER WHERE Company IS NULL;",
+    "statut": "correct",
+    "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT COUNT(*) FROM CUSTOMER WHERE Company = '';",
+        "sql": "SELECT COUNT(*) FROM CUSTOMER WHERE Company IS NULL;",
         "error": null
       }
     ]
@@ -157,14 +157,14 @@
     "niveau": "simple",
     "question": "Quels albums ont un titre contenant le mot 'Greatest' ?",
     "sql_ref": "SELECT Title FROM Album WHERE Title LIKE '%Greatest%' ORDER BY Title;",
-    "sql_gen": "SELECT Title FROM ALBUM WHERE Title LIKE '%Greatest%';",
+    "sql_gen": "SELECT Title FROM Album WHERE Title LIKE '%Greatest%';",
     "statut": "correct",
     "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT Title FROM ALBUM WHERE Title LIKE '%Greatest%';",
+        "sql": "SELECT Title FROM Album WHERE Title LIKE '%Greatest%';",
         "error": null
       }
     ]
@@ -225,14 +225,14 @@
     "niveau": "simple",
     "question": "Combien de clients habitent aux États-Unis ?",
     "sql_ref": "SELECT COUNT(*) FROM Customer WHERE Country = 'USA';",
-    "sql_gen": "SELECT COUNT(*) FROM CUSTOMER WHERE Country = 'USA';",
+    "sql_gen": "SELECT COUNT(*) FROM Customer WHERE Country = 'USA';",
     "statut": "correct",
     "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT COUNT(*) FROM CUSTOMER WHERE Country = 'USA';",
+        "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'USA';",
         "error": null
       }
     ]
@@ -327,14 +327,14 @@
     "niveau": "jointure",
     "question": "Donne le total de chacune des factures du client Aaron Mitchell.",
     "sql_ref": "SELECT Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Aaron' AND Customer.LastName = 'Mitchell' ORDER BY Invoice.InvoiceId;",
-    "sql_gen": "SELECT SUM(Total) FROM Invoice WHERE CustomerId = (SELECT CustomerId FROM Customer WHERE FirstName = 'Aaron' AND LastName = 'Mitchell');",
-    "statut": "resultat_faux",
-    "detail": "attendu 7x1, obtenu 1x1",
+    "sql_gen": "SELECT Invoice.Total FROM Invoice JOIN Customer ON Customer.CustomerId = Invoice.CustomerId WHERE Customer.FirstName = 'Aaron' AND Customer.LastName = 'Mitchell';",
+    "statut": "correct",
+    "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT SUM(Total) FROM Invoice WHERE CustomerId = (SELECT CustomerId FROM Customer WHERE FirstName = 'Aaron' AND LastName = 'Mitchell');",
+        "sql": "SELECT Invoice.Total FROM Invoice JOIN Customer ON Customer.CustomerId = Invoice.CustomerId WHERE Customer.FirstName = 'Aaron' AND Customer.LastName = 'Mitchell';",
         "error": null
       }
     ]
@@ -412,14 +412,14 @@
     "niveau": "jointure",
     "question": "Qui est le supérieur hiérarchique de Nancy Edwards ?",
     "sql_ref": "SELECT m.FirstName, m.LastName FROM Employee e JOIN Employee m ON e.ReportsTo = m.EmployeeId WHERE e.FirstName = 'Nancy' AND e.LastName = 'Edwards';",
-    "sql_gen": "SELECT Employee.FirstName, Employee.LastName FROM Employee JOIN Employee AS Manager ON Employee.ReportsTo = Manager.EmployeeId WHERE Employee.FirstName = 'Nancy' AND Employee.LastName = 'Edwards';",
+    "sql_gen": "SELECT e.FirstName, e.LastName FROM Employee e JOIN Employee m ON e.ReportsTo = m.EmployeeId WHERE e.FirstName = 'Nancy' AND e.LastName = 'Edwards';",
     "statut": "resultat_faux",
     "detail": "attendu 1x2, obtenu 1x2",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT Employee.FirstName, Employee.LastName FROM Employee JOIN Employee AS Manager ON Employee.ReportsTo = Manager.EmployeeId WHERE Employee.FirstName = 'Nancy' AND Employee.LastName = 'Edwards';",
+        "sql": "SELECT e.FirstName, e.LastName FROM Employee e JOIN Employee m ON e.ReportsTo = m.EmployeeId WHERE e.FirstName = 'Nancy' AND e.LastName = 'Edwards';",
         "error": null
       }
     ]
@@ -429,14 +429,14 @@
     "niveau": "jointure",
     "question": "Quels clients français ont au moins une facture supérieure à 10 ?",
     "sql_ref": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.Country = 'France' AND Invoice.Total > 10 ORDER BY Customer.LastName, Customer.FirstName;",
-    "sql_gen": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId WHERE Customer.Country = 'France' AND Invoice.Total > 10;",
+    "sql_gen": "SELECT DISTINCT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId WHERE c.Country = 'France' AND i.Total > 10;",
     "statut": "correct",
     "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId WHERE Customer.Country = 'France' AND Invoice.Total > 10;",
+        "sql": "SELECT DISTINCT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId WHERE c.Country = 'France' AND i.Total > 10;",
         "error": null
       }
     ]
@@ -446,14 +446,14 @@
     "niveau": "jointure",
     "question": "Quels artistes ont au moins une piste du genre Reggae ?",
     "sql_ref": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Reggae' ORDER BY Artist.Name;",
-    "sql_gen": "SELECT Artist.Name FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId JOIN Track ON Album.AlbumId = Track.AlbumId JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Reggae' GROUP BY Artist.ArtistId HAVING COUNT(*) > 0;",
+    "sql_gen": "SELECT Artist.Name FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId JOIN Track ON Album.AlbumId = Track.AlbumId JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Reggae' GROUP BY Artist.ArtistId;",
     "statut": "correct",
     "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId JOIN Track ON Album.AlbumId = Track.AlbumId JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Reggae' GROUP BY Artist.ArtistId HAVING COUNT(*) > 0;",
+        "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId JOIN Track ON Album.AlbumId = Track.AlbumId JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Reggae' GROUP BY Artist.ArtistId;",
         "error": null
       }
     ]
@@ -480,14 +480,14 @@
     "niveau": "jointure",
     "question": "Quels employés sont conseillers d'au moins un client brésilien ?",
     "sql_ref": "SELECT DISTINCT e.FirstName, e.LastName FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId WHERE c.Country = 'Brazil' ORDER BY e.LastName;",
-    "sql_gen": "SELECT Employee.FirstName, Employee.LastName FROM Employee JOIN Customer ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.Country = 'Brazil' GROUP BY Employee.EmployeeId HAVING COUNT(Customer.CustomerId) >= 1;",
-    "statut": "correct",
-    "detail": "",
+    "sql_gen": "SELECT Employee.FirstName, Employee.LastName FROM Employee JOIN Customer ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.Country = 'Brazil';",
+    "statut": "resultat_faux",
+    "detail": "attendu 3x2, obtenu 5x2",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT Employee.FirstName, Employee.LastName FROM Employee JOIN Customer ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.Country = 'Brazil' GROUP BY Employee.EmployeeId HAVING COUNT(Customer.CustomerId) >= 1;",
+        "sql": "SELECT Employee.FirstName, Employee.LastName FROM Employee JOIN Customer ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.Country = 'Brazil';",
         "error": null
       }
     ]
@@ -531,14 +531,14 @@
     "niveau": "agrégat",
     "question": "Quel est le chiffre d'affaires total par pays de facturation ?",
     "sql_ref": "SELECT BillingCountry, SUM(Total) AS ca FROM Invoice GROUP BY BillingCountry ORDER BY ca DESC, BillingCountry;",
-    "sql_gen": "SELECT BillingCountry, SUM(Total) AS TotalSales FROM Invoice GROUP BY BillingCountry ORDER BY TotalSales DESC;",
+    "sql_gen": "SELECT Invoice.BillingCountry, SUM(Invoice.Total) AS TotalSales FROM Invoice GROUP BY Invoice.BillingCountry ORDER BY TotalSales DESC;",
     "statut": "correct",
     "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT BillingCountry, SUM(Total) AS TotalSales FROM Invoice GROUP BY BillingCountry ORDER BY TotalSales DESC;",
+        "sql": "SELECT Invoice.BillingCountry, SUM(Invoice.Total) AS TotalSales FROM Invoice GROUP BY Invoice.BillingCountry ORDER BY TotalSales DESC;",
         "error": null
       }
     ]
@@ -548,14 +548,14 @@
     "niveau": "agrégat",
     "question": "Quels sont les 5 clients qui ont le plus dépensé ?",
     "sql_ref": "SELECT c.FirstName, c.LastName, SUM(i.Total) AS depense FROM Customer c JOIN Invoice i ON i.CustomerId = c.CustomerId GROUP BY c.CustomerId ORDER BY depense DESC LIMIT 5;",
-    "sql_gen": "SELECT Customer.FirstName, Customer.LastName, SUM(Invoice.Total) AS TotalSpent FROM Customer JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId GROUP BY Customer.CustomerId ORDER BY TotalSpent DESC LIMIT 5;",
+    "sql_gen": "SELECT c.FirstName, c.LastName, SUM(i.Total) AS TotalSpent FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId ORDER BY TotalSpent DESC LIMIT 5;",
     "statut": "correct",
     "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT Customer.FirstName, Customer.LastName, SUM(Invoice.Total) AS TotalSpent FROM Customer JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId GROUP BY Customer.CustomerId ORDER BY TotalSpent DESC LIMIT 5;",
+        "sql": "SELECT c.FirstName, c.LastName, SUM(i.Total) AS TotalSpent FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId ORDER BY TotalSpent DESC LIMIT 5;",
         "error": null
       }
     ]
@@ -582,14 +582,14 @@
     "niveau": "agrégat",
     "question": "Quelle est la durée moyenne des pistes par genre ?",
     "sql_ref": "SELECT Genre.Name, AVG(Track.Milliseconds) AS duree_moy FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId ORDER BY Genre.Name;",
-    "sql_gen": "SELECT AVG(Track.Milliseconds), Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.Name ORDER BY AVG(Track.Milliseconds) DESC;",
+    "sql_gen": "SELECT AVG(Track.Milliseconds), Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.Name ORDER BY AVG(Track.Milliseconds);",
     "statut": "correct",
     "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT AVG(Track.Milliseconds), Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.Name ORDER BY AVG(Track.Milliseconds) DESC;",
+        "sql": "SELECT AVG(Track.Milliseconds), Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.Name ORDER BY AVG(Track.Milliseconds);",
         "error": null
       }
     ]
@@ -633,15 +633,15 @@
     "niveau": "agrégat",
     "question": "Donne le prénom, le nom et le total des ventes de chaque conseiller (employé).",
     "sql_ref": "SELECT e.FirstName, e.LastName, SUM(i.Total) AS ventes FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId JOIN Invoice i ON i.CustomerId = c.CustomerId GROUP BY e.EmployeeId ORDER BY ventes DESC;",
-    "sql_gen": "SELECT T1.FirstName, T1.LastName, SUM(T2.Total) FROM EMPLOYEE AS T1 JOIN CUSTOMER AS T2 ON T1.EmployeeId = T2.SupportRepId GROUP BY T1.EmployeeId ORDER BY SUM(T2.Total) DESC;",
-    "statut": "erreur_sql",
-    "detail": "Execution failed on sql 'SELECT T1.FirstName, T1.LastName, SUM(T2.Total) FROM EMPLOYEE AS T1 JOIN CUSTOMER AS T2 ON T1.EmployeeId = T2.SupportRepId GROUP BY T1.EmployeeId ORDER BY SUM(T2.Total) DESC;': no such column: T2.Total",
+    "sql_gen": "SELECT Employee.FirstName, Employee.LastName, SUM(Invoice.Total) AS TotalSales FROM Employee JOIN Customer ON Customer.SupportRepId = Employee.EmployeeId JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId GROUP BY Employee.EmployeeId ORDER BY TotalSales DESC;",
+    "statut": "correct",
+    "detail": "",
     "tentatives": 1,
     "historique": [
       {
         "attempt": 1,
-        "sql": "SELECT T1.FirstName, T1.LastName, SUM(T2.Total) FROM EMPLOYEE AS T1 JOIN CUSTOMER AS T2 ON T1.EmployeeId = T2.SupportRepId GROUP BY T1.EmployeeId ORDER BY SUM(T2.Total) DESC;",
-        "error": "Execution failed on sql 'SELECT T1.FirstName, T1.LastName, SUM(T2.Total) FROM EMPLOYEE AS T1 JOIN CUSTOMER AS T2 ON T1.EmployeeId = T2.SupportRepId GROUP BY T1.EmployeeId ORDER BY SUM(T2.Total) DESC;': no such column: T2.Total"
+        "sql": "SELECT Employee.FirstName, Employee.LastName, SUM(Invoice.Total) AS TotalSales FROM Employee JOIN Customer ON Customer.SupportRepId = Employee.EmployeeId JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId GROUP BY Employee.EmployeeId ORDER BY TotalSales DESC;",
+        "error": null
       }
     ]
   },

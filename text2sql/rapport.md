@@ -4,10 +4,10 @@
 
 | Configuration | Simple (15) | Jointure (15) | Agrégat (10) | Total (40) |
 |---|---|---|---|---|
-| Sans exemples | 14/15 (93 %) | 13/15 (87 %) | 7/10 (70 %) | 34/40 (85 %) |
-| Sans exemples + correction | 14/15 (93 %) | 13/15 (87 %) | 7/10 (70 %) | 34/40 (85 %) |
-| 3 exemples | 14/15 (93 %) | 13/15 (87 %) | 8/10 (80 %) | 35/40 (88 %) |
-| 3 exemples + correction | 14/15 (93 %) | 13/15 (87 %) | 8/10 (80 %) | 35/40 (88 %) |
+| Sans exemples | 14/15 (93 %) | 12/15 (80 %) | 9/10 (90 %) | 35/40 (88 %) |
+| Sans exemples + correction | 14/15 (93 %) | 12/15 (80 %) | 9/10 (90 %) | 35/40 (88 %) |
+| 3 exemples | 15/15 (100 %) | 13/15 (87 %) | 9/10 (90 %) | 37/40 (92 %) |
+| 3 exemples + correction | 15/15 (100 %) | 13/15 (87 %) | 9/10 (90 %) | 37/40 (92 %) |
 
 Boucle de correction (Sans exemples + correction) : **0** question(s) sauvée(s) : aucune.
 
@@ -17,39 +17,24 @@ Boucle de correction (3 exemples + correction) : **0** question(s) sauvée(s) : 
 
 | Type d'erreur | Nombre |
 |---|---|
-| Valeurs différentes (même forme) | 3 |
+| Valeurs différentes (même forme) | 2 |
 | Mauvais nombre de lignes (filtre, jointure ou agrégat) | 1 |
-| Colonne inexistante | 1 |
 
 ## Détail des échecs
-
-### Q9 [simple] — Valeurs différentes (même forme)
-- Question : Combien de clients n'ont pas de société renseignée ?
-- Requête de référence : `SELECT COUNT(*) FROM Customer WHERE Company IS NULL;`
-- Requête générée : `SELECT COUNT(*) FROM CUSTOMER WHERE Company = '';`
-- Détail : attendu 1x1, obtenu 1x1
-- Essais utilisés : 1
-
-### Q20 [jointure] — Mauvais nombre de lignes (filtre, jointure ou agrégat)
-- Question : Donne le total de chacune des factures du client Aaron Mitchell.
-- Requête de référence : `SELECT Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Aaron' AND Customer.LastName = 'Mitchell' ORDER BY Invoice.InvoiceId;`
-- Requête générée : `SELECT SUM(Total) FROM Invoice WHERE CustomerId = (SELECT CustomerId FROM Customer WHERE FirstName = 'Aaron' AND LastName = 'Mitchell');`
-- Détail : attendu 7x1, obtenu 1x1
-- Essais utilisés : 1
 
 ### Q25 [jointure] — Valeurs différentes (même forme)
 - Question : Qui est le supérieur hiérarchique de Nancy Edwards ?
 - Requête de référence : `SELECT m.FirstName, m.LastName FROM Employee e JOIN Employee m ON e.ReportsTo = m.EmployeeId WHERE e.FirstName = 'Nancy' AND e.LastName = 'Edwards';`
-- Requête générée : `SELECT Employee.FirstName, Employee.LastName FROM Employee JOIN Employee AS Manager ON Employee.ReportsTo = Manager.EmployeeId WHERE Employee.FirstName = 'Nancy' AND Employee.LastName = 'Edwards';`
+- Requête générée : `SELECT e.FirstName, e.LastName FROM Employee e JOIN Employee m ON e.ReportsTo = m.EmployeeId WHERE e.FirstName = 'Nancy' AND e.LastName = 'Edwards';`
 - Détail : attendu 1x2, obtenu 1x2
 - Essais utilisés : 1
 
-### Q38 [agrégat] — Colonne inexistante
-- Question : Donne le prénom, le nom et le total des ventes de chaque conseiller (employé).
-- Requête de référence : `SELECT e.FirstName, e.LastName, SUM(i.Total) AS ventes FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId JOIN Invoice i ON i.CustomerId = c.CustomerId GROUP BY e.EmployeeId ORDER BY ventes DESC;`
-- Requête générée : `SELECT T1.FirstName, T1.LastName, SUM(T2.Total) FROM EMPLOYEE AS T1 JOIN CUSTOMER AS T2 ON T1.EmployeeId = T2.SupportRepId GROUP BY T1.EmployeeId ORDER BY SUM(T2.Total) DESC;`
-- Détail : Execution failed on sql 'SELECT T1.FirstName, T1.LastName, SUM(T2.Total) FROM EMPLOYEE AS T1 JOIN CUSTOMER AS T2 ON T1.EmployeeId = T2.SupportRepId GROUP BY T1.EmployeeId ORDER BY SUM(T2.Total) DESC;'
-- Essais utilisés : 3
+### Q29 [jointure] — Mauvais nombre de lignes (filtre, jointure ou agrégat)
+- Question : Quels employés sont conseillers d'au moins un client brésilien ?
+- Requête de référence : `SELECT DISTINCT e.FirstName, e.LastName FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId WHERE c.Country = 'Brazil' ORDER BY e.LastName;`
+- Requête générée : `SELECT Employee.FirstName, Employee.LastName FROM Employee JOIN Customer ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.Country = 'Brazil';`
+- Détail : attendu 3x2, obtenu 5x2
+- Essais utilisés : 1
 
 ### Q40 [agrégat] — Valeurs différentes (même forme)
 - Question : Quel est le genre le plus vendu, en quantité ?

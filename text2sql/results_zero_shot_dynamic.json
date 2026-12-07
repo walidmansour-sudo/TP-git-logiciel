@@ -1,0 +1,682 @@
+[
+  {
+    "id": 1,
+    "niveau": "simple",
+    "question": "Combien y a-t-il d'artistes dans la base ?",
+    "sql_ref": "SELECT COUNT(*) FROM Artist;",
+    "sql_gen": "SELECT COUNT(ArtistId) FROM Artist;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT COUNT(ArtistId) FROM Artist;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "niveau": "simple",
+    "question": "Quels sont les noms de tous les genres musicaux ?",
+    "sql_ref": "SELECT Name FROM Genre ORDER BY Name;",
+    "sql_gen": "SELECT Name FROM Genre;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT Name FROM Genre;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "niveau": "simple",
+    "question": "Donne le prénom et le nom des clients du Brésil.",
+    "sql_ref": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Brazil' ORDER BY LastName, FirstName;",
+    "sql_gen": "SELECT FirstName, LastName FROM CUSTOMER WHERE Country = 'Brazil';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT FirstName, LastName FROM CUSTOMER WHERE Country = 'Brazil';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "niveau": "simple",
+    "question": "Combien de pistes durent plus de 5 minutes ?",
+    "sql_ref": "SELECT COUNT(*) FROM Track WHERE Milliseconds > 300000;",
+    "sql_gen": "SELECT COUNT(*) FROM TRACK WHERE Milliseconds > 300000;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT COUNT(*) FROM TRACK WHERE Milliseconds > 300000;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "niveau": "simple",
+    "question": "Combien de pistes coûtent 1,99 ?",
+    "sql_ref": "SELECT COUNT(*) FROM Track WHERE UnitPrice = 1.99;",
+    "sql_gen": "SELECT COUNT(*) FROM InvoiceLine WHERE UnitPrice = 1.99;",
+    "statut": "resultat_faux",
+    "detail": "attendu 1x1, obtenu 1x1",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT COUNT(*) FROM InvoiceLine WHERE UnitPrice = 1.99;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "niveau": "simple",
+    "question": "Quels employés ont le titre 'Sales Support Agent' ?",
+    "sql_ref": "SELECT FirstName, LastName FROM Employee WHERE Title = 'Sales Support Agent' ORDER BY LastName, FirstName;",
+    "sql_gen": "SELECT FirstName, LastName FROM Employee WHERE Title = 'Sales Support Agent';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT FirstName, LastName FROM Employee WHERE Title = 'Sales Support Agent';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "niveau": "simple",
+    "question": "Donne le numéro et le total des factures dont le total dépasse 20.",
+    "sql_ref": "SELECT InvoiceId, Total FROM Invoice WHERE Total > 20 ORDER BY InvoiceId;",
+    "sql_gen": "SELECT InvoiceId, Total FROM Invoice WHERE Total > 20;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT InvoiceId, Total FROM Invoice WHERE Total > 20;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "niveau": "simple",
+    "question": "Combien de playlists existe-t-il ?",
+    "sql_ref": "SELECT COUNT(*) FROM Playlist;",
+    "sql_gen": "SELECT COUNT(PlaylistId) FROM Playlist;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT COUNT(PlaylistId) FROM Playlist;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "niveau": "simple",
+    "question": "Combien de clients n'ont pas de société renseignée ?",
+    "sql_ref": "SELECT COUNT(*) FROM Customer WHERE Company IS NULL;",
+    "sql_gen": "SELECT COUNT(CustomerId) FROM CUSTOMER WHERE Company IS NULL;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT COUNT(CustomerId) FROM CUSTOMER WHERE Company IS NULL;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "niveau": "simple",
+    "question": "Quels albums ont un titre contenant le mot 'Greatest' ?",
+    "sql_ref": "SELECT Title FROM Album WHERE Title LIKE '%Greatest%' ORDER BY Title;",
+    "sql_gen": "SELECT Title FROM ALBUM WHERE Title LIKE '%Greatest%';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT Title FROM ALBUM WHERE Title LIKE '%Greatest%';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "niveau": "simple",
+    "question": "Quels employés ont été embauchés après le 1er janvier 2003 ? Donne leur prénom, leur nom et leur date d'embauche.",
+    "sql_ref": "SELECT FirstName, LastName, HireDate FROM Employee WHERE HireDate > '2003-01-01' ORDER BY HireDate;",
+    "sql_gen": "SELECT FirstName, LastName, HireDate FROM Employee WHERE HireDate > '2003-01-01';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT FirstName, LastName, HireDate FROM Employee WHERE HireDate > '2003-01-01';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "niveau": "simple",
+    "question": "Quels sont les différents types de médias ?",
+    "sql_ref": "SELECT Name FROM MediaType ORDER BY Name;",
+    "sql_gen": "SELECT Name FROM MediaType;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT Name FROM MediaType;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "niveau": "simple",
+    "question": "Quel est le total de la facture numéro 100 ?",
+    "sql_ref": "SELECT Total FROM Invoice WHERE InvoiceId = 100;",
+    "sql_gen": "SELECT Total FROM Invoice WHERE InvoiceId = 100;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT Total FROM Invoice WHERE InvoiceId = 100;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "niveau": "simple",
+    "question": "Combien de clients habitent aux États-Unis ?",
+    "sql_ref": "SELECT COUNT(*) FROM Customer WHERE Country = 'USA';",
+    "sql_gen": "SELECT COUNT(CustomerId) FROM CUSTOMER WHERE Country = 'USA';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT COUNT(CustomerId) FROM CUSTOMER WHERE Country = 'USA';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "niveau": "simple",
+    "question": "Quelle est la durée moyenne d'une piste, en millisecondes ?",
+    "sql_ref": "SELECT AVG(Milliseconds) FROM Track;",
+    "sql_gen": "SELECT AVG(Milliseconds) FROM TRACK;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT AVG(Milliseconds) FROM TRACK;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "niveau": "jointure",
+    "question": "Quels sont les titres des albums de l'artiste AC/DC ?",
+    "sql_ref": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'AC/DC' ORDER BY Album.Title;",
+    "sql_gen": "SELECT T2.Title FROM Artist AS T1 INNER JOIN Album AS T2 ON T1.ArtistId = T2.ArtistId WHERE T1.Name = 'AC/DC';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT T2.Title FROM Artist AS T1 INNER JOIN Album AS T2 ON T1.ArtistId = T2.ArtistId WHERE T1.Name = 'AC/DC';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "niveau": "jointure",
+    "question": "Quel artiste a sorti l'album 'Let There Be Rock' ?",
+    "sql_ref": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Let There Be Rock';",
+    "sql_gen": "SELECT Artist.Name FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId WHERE Album.Title = 'Let There Be Rock';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId WHERE Album.Title = 'Let There Be Rock';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "niveau": "jointure",
+    "question": "Quelles pistes appartiennent au genre Jazz ?",
+    "sql_ref": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Jazz' ORDER BY Track.Name;",
+    "sql_gen": "SELECT T2.Name FROM GENRE AS T1 JOIN TRACK AS T2 ON T1.GenreId = T2.GenreId WHERE T1.Name = 'Jazz';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT T2.Name FROM GENRE AS T1 JOIN TRACK AS T2 ON T1.GenreId = T2.GenreId WHERE T1.Name = 'Jazz';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "niveau": "jointure",
+    "question": "Quel est le prénom et le nom du conseiller du client Aaron Mitchell ?",
+    "sql_ref": "SELECT e.FirstName, e.LastName FROM Customer c JOIN Employee e ON c.SupportRepId = e.EmployeeId WHERE c.FirstName = 'Aaron' AND c.LastName = 'Mitchell';",
+    "sql_gen": "SELECT e.FirstName, e.LastName FROM Employee e JOIN Customer c ON e.EmployeeId = c.SupportRepId WHERE c.FirstName = 'Aaron' AND c.LastName = 'Mitchell';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT e.FirstName, e.LastName FROM Employee e JOIN Customer c ON e.EmployeeId = c.SupportRepId WHERE c.FirstName = 'Aaron' AND c.LastName = 'Mitchell';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "niveau": "jointure",
+    "question": "Donne le total de chacune des factures du client Aaron Mitchell.",
+    "sql_ref": "SELECT Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Aaron' AND Customer.LastName = 'Mitchell' ORDER BY Invoice.InvoiceId;",
+    "sql_gen": "SELECT SUM(Total) FROM Invoice WHERE CustomerId = (SELECT CustomerId FROM Customer WHERE FirstName = 'Aaron' AND LastName = 'Mitchell');",
+    "statut": "resultat_faux",
+    "detail": "attendu 7x1, obtenu 1x1",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT SUM(Total) FROM Invoice WHERE CustomerId = (SELECT CustomerId FROM Customer WHERE FirstName = 'Aaron' AND LastName = 'Mitchell');",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "niveau": "jointure",
+    "question": "Quelles pistes figurent dans la playlist 'Grunge' ?",
+    "sql_ref": "SELECT Track.Name FROM Track JOIN PlaylistTrack ON Track.TrackId = PlaylistTrack.TrackId JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Grunge' ORDER BY Track.Name;",
+    "sql_gen": "SELECT T2.Name FROM Playlist AS T1 INNER JOIN PlaylistTrack AS T2 ON T1.PlaylistId = T2.PlaylistId WHERE T1.Name = 'Grunge';",
+    "statut": "erreur_sql",
+    "detail": "Execution failed on sql 'SELECT T2.Name FROM Playlist AS T1 INNER JOIN PlaylistTrack AS T2 ON T1.PlaylistId = T2.PlaylistId WHERE T1.Name = 'Grunge';': no such column: T2.Name",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT T2.Name FROM Playlist AS T1 INNER JOIN PlaylistTrack AS T2 ON T1.PlaylistId = T2.PlaylistId WHERE T1.Name = 'Grunge';",
+        "error": "Execution failed on sql 'SELECT T2.Name FROM Playlist AS T1 INNER JOIN PlaylistTrack AS T2 ON T1.PlaylistId = T2.PlaylistId WHERE T1.Name = 'Grunge';': no such column: T2.Name"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "niveau": "jointure",
+    "question": "Quel est le genre de la piste 'Balls to the Wall' ?",
+    "sql_ref": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Balls to the Wall';",
+    "sql_gen": "SELECT T2.Name FROM Track AS T1 INNER JOIN Genre AS T2 ON T1.GenreId = T2.GenreId WHERE T1.Name = 'Balls to the Wall';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT T2.Name FROM Track AS T1 INNER JOIN Genre AS T2 ON T1.GenreId = T2.GenreId WHERE T1.Name = 'Balls to the Wall';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "niveau": "jointure",
+    "question": "Combien de pistes contient l'album 'Let There Be Rock' ?",
+    "sql_ref": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Let There Be Rock';",
+    "sql_gen": "SELECT COUNT(*) FROM Track WHERE AlbumId = (SELECT AlbumId FROM Album WHERE Title = 'Let There Be Rock');",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT COUNT(*) FROM Track WHERE AlbumId = (SELECT AlbumId FROM Album WHERE Title = 'Let There Be Rock');",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "niveau": "jointure",
+    "question": "Quel est le type de média de la piste 'For Those About To Rock (We Salute You)' ?",
+    "sql_ref": "SELECT MediaType.Name FROM MediaType JOIN Track ON Track.MediaTypeId = MediaType.MediaTypeId WHERE Track.Name = 'For Those About To Rock (We Salute You)';",
+    "sql_gen": "SELECT T2.Name FROM TRACK AS T1 INNER JOIN MEDIATYPE AS T2 ON T1.MediaTypeId = T2.MediaTypeId WHERE T1.Name = 'For Those About To Rock (We Salute You)';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT T2.Name FROM TRACK AS T1 INNER JOIN MEDIATYPE AS T2 ON T1.MediaTypeId = T2.MediaTypeId WHERE T1.Name = 'For Those About To Rock (We Salute You)';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "niveau": "jointure",
+    "question": "Qui est le supérieur hiérarchique de Nancy Edwards ?",
+    "sql_ref": "SELECT m.FirstName, m.LastName FROM Employee e JOIN Employee m ON e.ReportsTo = m.EmployeeId WHERE e.FirstName = 'Nancy' AND e.LastName = 'Edwards';",
+    "sql_gen": "SELECT e.FirstName, e.LastName FROM Employee e JOIN Employee m ON e.ReportsTo = m.EmployeeId WHERE e.FirstName = 'Nancy' AND e.LastName = 'Edwards';",
+    "statut": "resultat_faux",
+    "detail": "attendu 1x2, obtenu 1x2",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT e.FirstName, e.LastName FROM Employee e JOIN Employee m ON e.ReportsTo = m.EmployeeId WHERE e.FirstName = 'Nancy' AND e.LastName = 'Edwards';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "niveau": "jointure",
+    "question": "Quels clients français ont au moins une facture supérieure à 10 ?",
+    "sql_ref": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.Country = 'France' AND Invoice.Total > 10 ORDER BY Customer.LastName, Customer.FirstName;",
+    "sql_gen": "SELECT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId WHERE c.Country = 'France' AND i.Total > 10;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT c.FirstName, c.LastName FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId WHERE c.Country = 'France' AND i.Total > 10;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "niveau": "jointure",
+    "question": "Quels artistes ont au moins une piste du genre Reggae ?",
+    "sql_ref": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Reggae' ORDER BY Artist.Name;",
+    "sql_gen": "SELECT DISTINCT a.Name FROM Artist a JOIN Album al ON a.ArtistId = al.ArtistId JOIN Track t ON al.AlbumId = t.AlbumId JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Reggae';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT DISTINCT a.Name FROM Artist a JOIN Album al ON a.ArtistId = al.ArtistId JOIN Track t ON al.AlbumId = t.AlbumId JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Reggae';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "niveau": "jointure",
+    "question": "Quelles pistes ont été achetées dans la facture numéro 5 ?",
+    "sql_ref": "SELECT Track.Name FROM Track JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId WHERE InvoiceLine.InvoiceId = 5 ORDER BY Track.Name;",
+    "sql_gen": "SELECT T2.Name FROM InvoiceLine AS T1 JOIN Track AS T2 ON T1.TrackId = T2.TrackId WHERE T1.InvoiceId = 5;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT T2.Name FROM InvoiceLine AS T1 JOIN Track AS T2 ON T1.TrackId = T2.TrackId WHERE T1.InvoiceId = 5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "niveau": "jointure",
+    "question": "Quels employés sont conseillers d'au moins un client brésilien ?",
+    "sql_ref": "SELECT DISTINCT e.FirstName, e.LastName FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId WHERE c.Country = 'Brazil' ORDER BY e.LastName;",
+    "sql_gen": "SELECT e.FirstName, e.LastName FROM Employee e JOIN Customer c ON e.EmployeeId = c.SupportRepId WHERE c.Country = 'Brazil' GROUP BY e.EmployeeId HAVING COUNT(c.CustomerId) >= 1;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT e.FirstName, e.LastName FROM Employee e JOIN Customer c ON e.EmployeeId = c.SupportRepId WHERE c.Country = 'Brazil' GROUP BY e.EmployeeId HAVING COUNT(c.CustomerId) >= 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "niveau": "jointure",
+    "question": "Quels sont les titres des albums de l'artiste Led Zeppelin ?",
+    "sql_ref": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Led Zeppelin' ORDER BY Album.Title;",
+    "sql_gen": "SELECT T2.Title FROM Artist AS T1 INNER JOIN Album AS T2 ON T1.ArtistId = T2.ArtistId WHERE T1.Name = 'Led Zeppelin';",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT T2.Title FROM Artist AS T1 INNER JOIN Album AS T2 ON T1.ArtistId = T2.ArtistId WHERE T1.Name = 'Led Zeppelin';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "niveau": "agrégat",
+    "question": "Combien de pistes y a-t-il par genre ?",
+    "sql_ref": "SELECT Genre.Name, COUNT(*) AS nb FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId ORDER BY nb DESC, Genre.Name;",
+    "sql_gen": "SELECT T2.Name, COUNT(T1.TrackId) FROM Track AS T1 INNER JOIN Genre AS T2 ON T1.GenreId = T2.GenreId GROUP BY T2.Name;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT T2.Name, COUNT(T1.TrackId) FROM Track AS T1 INNER JOIN Genre AS T2 ON T1.GenreId = T2.GenreId GROUP BY T2.Name;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "niveau": "agrégat",
+    "question": "Quel est le chiffre d'affaires total par pays de facturation ?",
+    "sql_ref": "SELECT BillingCountry, SUM(Total) AS ca FROM Invoice GROUP BY BillingCountry ORDER BY ca DESC, BillingCountry;",
+    "sql_gen": "SELECT BillingCountry, SUM(Total) AS TotalSales FROM Invoice GROUP BY BillingCountry;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT BillingCountry, SUM(Total) AS TotalSales FROM Invoice GROUP BY BillingCountry;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "niveau": "agrégat",
+    "question": "Quels sont les 5 clients qui ont le plus dépensé ?",
+    "sql_ref": "SELECT c.FirstName, c.LastName, SUM(i.Total) AS depense FROM Customer c JOIN Invoice i ON i.CustomerId = c.CustomerId GROUP BY c.CustomerId ORDER BY depense DESC LIMIT 5;",
+    "sql_gen": "SELECT c.FirstName, c.LastName, SUM(i.Total) AS TotalSpent\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY c.CustomerId\nORDER BY TotalSpent DESC\nLIMIT 5;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT c.FirstName, c.LastName, SUM(i.Total) AS TotalSpent\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY c.CustomerId\nORDER BY TotalSpent DESC\nLIMIT 5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "niveau": "agrégat",
+    "question": "Combien de factures y a-t-il par année ?",
+    "sql_ref": "SELECT strftime('%Y', InvoiceDate) AS annee, COUNT(*) AS nb FROM Invoice GROUP BY annee ORDER BY annee;",
+    "sql_gen": "SELECT STRFTIME('%Y', InvoiceDate) AS YEAR, COUNT(InvoiceId) AS NumberOfInvoices FROM Invoice GROUP BY YEAR ORDER BY YEAR;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT STRFTIME('%Y', InvoiceDate) AS YEAR, COUNT(InvoiceId) AS NumberOfInvoices FROM Invoice GROUP BY YEAR ORDER BY YEAR;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "niveau": "agrégat",
+    "question": "Quelle est la durée moyenne des pistes par genre ?",
+    "sql_ref": "SELECT Genre.Name, AVG(Track.Milliseconds) AS duree_moy FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId ORDER BY Genre.Name;",
+    "sql_gen": "SELECT AVG(T2.Milliseconds), T1.Name FROM Genre AS T1 INNER JOIN Track AS T2 ON T1.GenreId = T2.GenreId GROUP BY T1.Name;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT AVG(T2.Milliseconds), T1.Name FROM Genre AS T1 INNER JOIN Track AS T2 ON T1.GenreId = T2.GenreId GROUP BY T1.Name;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "niveau": "agrégat",
+    "question": "Quels pays comptent plus de 5 clients, et combien ?",
+    "sql_ref": "SELECT Country, COUNT(*) AS nb FROM Customer GROUP BY Country HAVING COUNT(*) > 5 ORDER BY nb DESC, Country;",
+    "sql_gen": "SELECT BillingCountry, COUNT(*) FROM Invoice GROUP BY BillingCountry HAVING COUNT(*) > 5;",
+    "statut": "resultat_faux",
+    "detail": "attendu 2x2, obtenu 24x2",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT BillingCountry, COUNT(*) FROM Invoice GROUP BY BillingCountry HAVING COUNT(*) > 5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "niveau": "agrégat",
+    "question": "Quels albums contiennent plus de 20 pistes ? Donne le titre de l'album et son nombre de pistes.",
+    "sql_ref": "SELECT Album.Title, COUNT(*) AS nb FROM Album JOIN Track ON Track.AlbumId = Album.AlbumId GROUP BY Album.AlbumId HAVING COUNT(*) > 20 ORDER BY nb DESC, Album.Title;",
+    "sql_gen": "SELECT T1.Title, COUNT(T2.TrackId) AS NumberOfTracks FROM Album AS T1 JOIN Track AS T2 ON T1.AlbumId = T2.AlbumId GROUP BY T1.AlbumId HAVING COUNT(T2.TrackId) > 20;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT T1.Title, COUNT(T2.TrackId) AS NumberOfTracks FROM Album AS T1 JOIN Track AS T2 ON T1.AlbumId = T2.AlbumId GROUP BY T1.AlbumId HAVING COUNT(T2.TrackId) > 20;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "niveau": "agrégat",
+    "question": "Donne le prénom, le nom et le total des ventes de chaque conseiller (employé).",
+    "sql_ref": "SELECT e.FirstName, e.LastName, SUM(i.Total) AS ventes FROM Employee e JOIN Customer c ON c.SupportRepId = e.EmployeeId JOIN Invoice i ON i.CustomerId = c.CustomerId GROUP BY e.EmployeeId ORDER BY ventes DESC;",
+    "sql_gen": "SELECT e.FirstName, e.LastName, SUM(i.Total) AS TotalSales\nFROM Employee e\nJOIN Customer c ON e.EmployeeId = c.SupportRepId\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY e.EmployeeId;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT e.FirstName, e.LastName, SUM(i.Total) AS TotalSales\nFROM Employee e\nJOIN Customer c ON e.EmployeeId = c.SupportRepId\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY e.EmployeeId;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "niveau": "agrégat",
+    "question": "Quels artistes ont au moins 5 albums, et combien ?",
+    "sql_ref": "SELECT Artist.Name, COUNT(*) AS nb FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId HAVING COUNT(*) >= 5 ORDER BY nb DESC, Artist.Name;",
+    "sql_gen": "SELECT Artist.Name, COUNT(Album.AlbumId) AS NumberOfAlbums FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId GROUP BY Artist.ArtistId HAVING COUNT(Album.AlbumId) >= 5;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT Artist.Name, COUNT(Album.AlbumId) AS NumberOfAlbums FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId GROUP BY Artist.ArtistId HAVING COUNT(Album.AlbumId) >= 5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "niveau": "agrégat",
+    "question": "Quel est le genre le plus vendu, en quantité ?",
+    "sql_ref": "SELECT Genre.Name, SUM(InvoiceLine.Quantity) AS qte FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId GROUP BY Genre.GenreId ORDER BY qte DESC LIMIT 1;",
+    "sql_gen": "SELECT g.Name, SUM(il.Quantity) AS TotalQuantity\nFROM InvoiceLine il\nJOIN Track t ON il.TrackId = t.TrackId\nJOIN Genre g ON t.GenreId = g.GenreId\nGROUP BY g.Name\nORDER BY TotalQuantity DESC\nLIMIT 1;",
+    "statut": "correct",
+    "detail": "",
+    "tentatives": 1,
+    "historique": [
+      {
+        "attempt": 1,
+        "sql": "SELECT g.Name, SUM(il.Quantity) AS TotalQuantity\nFROM InvoiceLine il\nJOIN Track t ON il.TrackId = t.TrackId\nJOIN Genre g ON t.GenreId = g.GenreId\nGROUP BY g.Name\nORDER BY TotalQuantity DESC\nLIMIT 1;",
+        "error": null
+      }
+    ]
+  }
+]
